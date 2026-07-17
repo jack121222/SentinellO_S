@@ -1,0 +1,168 @@
+# Process Knowledge Base — seed profiles for Smart Process Guardian
+- match_pattern: "systemd"
+  match_type: name
+  display_name: systemd
+  purpose: Linux init system and service manager
+  why_running: Required at boot to manage all system services
+  close_effect: System will become unstable; services may stop
+  keep_effect: Normal background overhead; required for OS operation
+  risk_level: locked
+  kill_allowed: 0
+  category: kernel
+  battery_impact: low
+
+- match_pattern: "kthreadd"
+  match_type: name
+  display_name: kthreadd
+  purpose: Kernel thread manager
+  why_running: Core kernel process created at boot
+  close_effect: Kernel panic or immediate system crash
+  keep_effect: Minimal overhead; must remain running
+  risk_level: locked
+  kill_allowed: 0
+  category: kernel
+  battery_impact: low
+
+- match_pattern: "kworker*"
+  match_type: name
+  display_name: Kernel Worker
+  purpose: Linux kernel worker thread
+  why_running: Handles background kernel tasks (I/O, scheduling)
+  close_effect: Kernel may hang or misbehave; do not close
+  keep_effect: Normal kernel activity; usually low CPU
+  risk_level: locked
+  kill_allowed: 0
+  category: kernel
+  battery_impact: low
+
+- match_pattern: "migration*"
+  match_type: name
+  display_name: CPU Migration Thread
+  purpose: Kernel CPU core migration helper
+  why_running: Manages process migration between CPU cores
+  close_effect: Performance degradation or kernel instability
+  keep_effect: Negligible resource use
+  risk_level: locked
+  kill_allowed: 0
+  category: kernel
+  battery_impact: low
+
+- match_pattern: "chrome"
+  match_type: name
+  display_name: Chrome
+  purpose: Web browser
+  why_running: User opened the browser application
+  close_effect: Browser tabs will close; unsaved form data may be lost
+  keep_effect: Uses RAM and CPU; may reduce battery life
+  risk_level: safe
+  kill_allowed: 2
+  category: browser
+  battery_impact: medium
+
+- match_pattern: "firefox"
+  match_type: name
+  display_name: Firefox
+  purpose: Web browser
+  why_running: User opened the browser application
+  close_effect: Browser tabs will close; unsaved form data may be lost
+  keep_effect: Uses RAM and CPU; may reduce battery life
+  risk_level: safe
+  kill_allowed: 2
+  category: browser
+  battery_impact: medium
+
+- match_pattern: "NetworkManager"
+  match_type: name
+  display_name: Network Manager
+  purpose: Manages Wi-Fi, Ethernet, and network connections
+  why_running: Keeps network interfaces configured and connected
+  close_effect: Internet and Wi-Fi may disconnect
+  keep_effect: Required for stable network connectivity
+  risk_level: warn
+  kill_allowed: 1
+  category: service
+  battery_impact: low
+
+- match_pattern: "apt-daily*"
+  match_type: name
+  display_name: Package Updater
+  purpose: Automatic package update checker
+  why_running: Scheduled system maintenance task
+  close_effect: Updates may be delayed until next scheduled run
+  keep_effect: Uses CPU and disk briefly during update checks
+  risk_level: safe
+  kill_allowed: 2
+  category: updater
+  battery_impact: low
+
+- match_pattern: "unattended-upgrades"
+  match_type: name
+  display_name: Unattended Upgrades
+  purpose: Automatic security patch installer
+  why_running: Keeps system packages up to date
+  close_effect: Security updates may not install automatically
+  keep_effect: Brief CPU/disk use during upgrade windows
+  risk_level: safe
+  kill_allowed: 2
+  category: updater
+  battery_impact: low
+
+- match_pattern: "sshd"
+  match_type: name
+  display_name: SSH Server
+  purpose: Remote shell access daemon
+  why_running: Allows secure remote login to this machine
+  close_effect: Active SSH sessions will drop; remote access lost
+  keep_effect: Small memory footprint; needed for remote admin
+  risk_level: warn
+  kill_allowed: 1
+  category: service
+  battery_impact: low
+
+- match_pattern: "pipewire*"
+  match_type: name
+  display_name: PipeWire
+  purpose: Audio and video routing daemon
+  why_running: Handles sound output and microphone input
+  close_effect: Audio may stop working until restart
+  keep_effect: Required for desktop audio
+  risk_level: warn
+  kill_allowed: 1
+  category: service
+  battery_impact: low
+
+- match_pattern: "Xorg"
+  match_type: name
+  display_name: X Server
+  purpose: Graphical display server
+  why_running: Renders the desktop environment
+  close_effect: Screen will go black; graphical session ends
+  keep_effect: Required for GUI; uses GPU and RAM
+  risk_level: critical
+  kill_allowed: 0
+  category: display
+  battery_impact: medium
+
+- match_pattern: "python*"
+  match_type: name
+  display_name: Python Process
+  purpose: Python application or script
+  why_running: A Python program is running (may include SentinelOS)
+  close_effect: The running script or app will stop
+  keep_effect: Depends on what the script is doing
+  risk_level: warn
+  kill_allowed: 1
+  category: application
+  battery_impact: low
+
+- match_pattern: "cursor"
+  match_type: name
+  display_name: Cursor IDE
+  purpose: Code editor and AI development environment
+  why_running: User has the editor open
+  close_effect: Unsaved editor work may be lost
+  keep_effect: Uses significant RAM; normal for development
+  risk_level: safe
+  kill_allowed: 2
+  category: application
+  battery_impact: medium

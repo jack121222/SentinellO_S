@@ -1,0 +1,46 @@
+app:
+  name: SentinelOS
+  version: '2.0.0'
+  debug: false
+
+logging:
+  level: INFO
+  format: both
+  dir: logs
+
+scan:
+  timeout: 120
+  parallel_workers: 4
+  default_profile: quick
+
+ai:
+  provider: openai
+  model: gpt-4o-mini
+  api_key: ''
+  use_llm: false
+  uncensored: true
+
+brain:
+  enabled: true
+  camera_scan_on_start: true
+  camera_index: 0
+  remember_all: true
+  train_on_interaction: true
+  voice_loop: true
+  auto_complete: true
+
+voice:
+  enabled: true
+  tts_engine: pyttsx3
+  language: en-US
+  rate: 175
+  volume: 1.0
+  always_listen: true
+
+security:
+  harden_on_start: true
+  simple_login: true
+
+agents:
+  self_cleaner_interval_hours: 6
+  self_updater_interval_hours: 24

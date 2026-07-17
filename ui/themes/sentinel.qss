@@ -1,0 +1,50 @@
+QMainWindow{
+    background:#000000;
+}
+
+QWidget{
+    background:#000000;
+    color:#f5f5f5;
+    font-family:Segoe UI;
+    font-size:13px;
+}
+
+QFrame{
+    background:#0b0b0b;
+    border-radius:10px;
+    border:1px solid rgba(179,0,0,0.12);
+}
+
+QPushButton{
+    background:#b30000;
+    color:#f5f5f5;
+    border-radius:8px;
+    padding:8px;
+}
+
+QPushButton:hover{
+    background:#ff2d2d;
+}
+
+QLineEdit{
+    background:#0b0b0b;
+    border:1px solid rgba(179,0,0,0.12);
+    border-radius:8px;
+    padding:6px;
+    color:#f5f5f5;
+}
+
+QTextEdit{
+    background:#000000;
+    border-radius:8px;
+    color:#f5f5f5;
+}
+
+QListWidget{
+    background:#000000;
+    border:none;
+}
+
+QLabel{
+    color:#f5f5f5;
+}

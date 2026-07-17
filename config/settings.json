@@ -1,0 +1,11 @@
+{
+    "theme": "light",
+    "language": "en",
+    "window_width": 1500,
+    "window_height": 900,
+    "fullscreen": false,
+    "animations": true,
+    "notifications": true,
+    "auto_update": true,
+    "startup_page": "dashboard"
+}

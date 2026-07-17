@@ -1,0 +1,51 @@
+[project]
+name = "sentinelos"
+version = "2.1.0"
+description = "SentinelOS — AI-powered security operations dashboard (ML · OS · Networks)"
+requires-python = ">=3.12,<3.13"
+
+dependencies = [
+    # GUI
+    "PyQt6>=6.5.0",
+    "pyqtgraph>=0.13.0",
+
+    # AI / LLM
+    "openai>=1.0.0",
+
+    # Voice — TTS + STT
+    "pyttsx3>=2.90",
+    "SpeechRecognition>=3.10.0",
+    "pyaudio>=0.2.13",
+
+    # Computer vision (face auth, camera)
+    "opencv-python-headless>=4.8.0",
+
+    # ML / data
+    "numpy>=1.24.0",
+    "scipy>=1.11.0",
+    "scikit-learn>=1.3.0",
+
+    # System
+    "psutil>=5.9.0",
+    "PyYAML>=6.0",
+    "requests>=2.31.0",
+
+    # Network / scanning
+    "python-nmap>=0.7.1",
+
+    # Web search for dynamic wallpaper
+    "ddgs>=9.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.pytest.ini_options]
+python_files = ["test_*.py"]

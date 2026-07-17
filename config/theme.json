@@ -1,0 +1,14 @@
+{
+  "BG_DARK": "#080c18",
+  "BG_CARD": "#0d1425",
+  "BG_PANEL": "#0a1020",
+  "ACCENT1": "#00ff88",
+  "ACCENT2": "#00d4ff",
+  "ACCENT3": "#a855f7",
+  "TEXT_PRI": "#e2e8f0",
+  "TEXT_SEC": "#64748b",
+  "BORDER": "rgba(0,255,136,0.12)",
+  "RED": "#ef4444",
+  "ORANGE": "#f97316",
+  "YELLOW": "#facc15"
+}
